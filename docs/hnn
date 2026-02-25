@@ -1,0 +1,60 @@
+# memi - 2 El Geyim və Əşya Satış Platforması
+
+## Məqsəd
+memi, 2 el geyim, ayaqqabı, aksesuar və digər əşyaların alqı-satqısı üçün peer-to-peer e-commerce platformasıdır.
+
+## Əsas Xüsusiyyətlər
+
+### 1. Məhsul Kataloqu
+- Kateqoriyalar: Geyim, Ayaqqabı, Aksesuar, Elektronika, Kitablar, Digər
+- Axtarış və filtrasiya (qiymət, vəziyyət, ölçü)
+- Məhsul şəkilləri və təfərrüatları
+- Satıcı reytinqi
+
+### 2. İstifadəçi Sistemi
+- Qeydiyyat və login
+- Profil idarəsi
+- Satıcı/alıcı rolları
+- İstifadəçi reytinqi və rəylər
+
+### 3. Satış Prosesi
+- Məhsul elanı yaratmaq
+- Qiymət təyin etmə
+- Məhsul vəziyyətinin seçilməsi (yeni, yaxşı vəziyyətdə, az istifadə olunmuş və s.)
+- Müzayidə/direkt satış seçimi
+
+### 4. Ödəniş Sistemi
+- Güvənli ödəniş inteqrasiyası
+- Bir neçə ödəniş metodu (kart, PayPal, yerli ödəmə sistemləri)
+- Əmanət sistemi (buyer protection)
+- Komissiya idarəsi və hesab-faktura
+
+### 5. Mesajlaşma
+- Alıcı-satıcı çat sistemi
+- Bildirişlər (email / push)
+- Müzakirə tarixçəsi
+
+### 6. Müştəri Xidməti
+- FAQ bölməsi
+- Şikayət/geri qaytarma prosesi
+- Admin paneli və moderasiya alətləri
+
+## Texnik Stack (Təklif)
+- Frontend: React və ya Vue.js
+- Backend: Node.js + Express və ya Python + Django
+- Verilənlər Bazası: PostgreSQL (münasibdir) / alternativ MongoDB
+- Storage: AWS S3 və ya alternativ
+- Hosting: Vercel (frontend) + Heroku / Render / DigitalOcean (backend)
+- Ödəniş: Stripe / PayPal API
+
+## Mərhələlər
+- [ ] Dizayn və wireframe
+- [ ] Backend API
+- [ ] Frontend interfeýs
+- [ ] Ödəniş inteqrasiyası
+- [ ] Test və QA
+- [ ] Deployment və monitoring
+
+## Qeyd
+- Lokalizasiya (azərbaycan dili) və mobil uyğunluq ilkin tələblərdədir.
+- Hesab təhlükəsizliyi (2FA) və istifadəçi doğrulaması əlavə oluna bilər.
