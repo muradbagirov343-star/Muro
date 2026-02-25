@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Surprise!</title>
+  <style>
+    html,body{height:100%;margin:0;font-family:Segoe UI,Roboto,Arial;background:#0b1220;color:#fff;display:flex;align-items:center;justify-content:center}
+    .card{width:90%;max-width:520px;background:linear-gradient(135deg,#111827cc,#0f172acc);border-radius:12px;padding:32px;text-align:center;box-shadow:0 10px 30px rgba(2,6,23,.6)}
+    h1{margin:0 0 8px;font-size:28px}
+    p{margin:0 0 18px;color:#cbd5e1}
+    button{background:#06b6d4;border:none;padding:12px 18px;border-radius:8px;color:#06202a;font-weight:600;cursor:pointer}
+    #confetti{position:fixed;left:0;top:0;pointer-events:none;z-index:999}
+    small{display:block;margin-top:12px;color:#94a3b8}
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="card" role="main" aria-labelledby="title">
+    <h1 id="title">Sürpriz! 🎉</h1>
+    <p>Bu zərərsiz prank-dir — narahat olmayın. Sadəcə bir az əyləncə!</p>
+    <button id="startBtn">Sürprizi göstər</button>
+    <small>Linki paylaşa bilərsiniz — heç bir şəxsi məlumat toplanmır.</small>
+  </div>
+
+  <script>
+    // Simple confetti implementation
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+    window.addEventListener('resize', ()=>{ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
+
+    const pieces = [];
+    const colors = ['#ff4d4d','#ffd166','#06d6a0','#4d94ff','#c084fc','#ff7ab6'];
+
+    function rand(min,max){ return Math.random()*(max-min)+min; }
+
+    function createConfetti(count=120){
+      for(let i=0;i<count;i++){
+        pieces.push({
+          x: rand(0,W),
+          y: rand(-H,0),
+          w: rand(6,12),
+          h: rand(8,18),
+          vx: rand(-2,2),
+          vy: rand(2,6),
+          angle: rand(0,360),
+          color: colors[Math.floor(Math.random()*colors.length)],
+          rotSpeed: rand(-6,6),
+          ttl: rand(60,140)
+        });
+      }
+    }
+
+    function update(){
+      ctx.clearRect(0,0,W,H);
+      for(let i=pieces.length-1;i>=0;i--){
+        const p = pieces[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.angle += p.rotSpeed;
+        p.ttl--;
+        ctx.save();
+        ctx.translate(p.x,p.y);
+        ctx.rotate(p.angle * Math.PI/180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+        if(p.y > H + 20 || p.ttl <= 0) pieces.splice(i,1);
+      }
+      requestAnimationFrame(update);
+    }
+
+    document.getElementById('startBtn').addEventListener('click', ()=>{
+      createConfetti(180);
+      // small text change
+      document.getElementById('title').innerText = 'Ha-ha! 🎉';
+      setTimeout(()=>{ document.getElementById('title').innerText = 'Sürpriz! 🎉'; }, 3500);
+    });
+
+    update();
+  </script>
+</body>
+</html>
